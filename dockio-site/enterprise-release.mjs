@@ -36,7 +36,7 @@ const services = [
     ],
     left:['Who owns the release?','Your system owner controls access and production changes. Dockio owns the agreed build, test evidence and fixes within scope.'],
     right:['What stays with your team?','Reviewed code or configuration, a repeatable test set and a runbook. Your maintainer rehearses recovery and deploys a change with us before taking over.'],
-    action:'Discuss an implementation', resources:[['/services/workflows/','Define an agent task'],['/services/banking-ai-workflow-implementation/','Banking workflow example'],['/services/enterprise-codex-rollout/','Codex for engineering teams']]
+    action:'Discuss an implementation', resources:[['/services/workflows/','Define an agent task'],['/services/banking-ai-workflow-implementation/','Governed banking AI platforms'],['/services/enterprise-codex-rollout/','Codex for engineering teams']]
   },
   {
     route:'/services/embedded-ai-teams', name:'Embedded AI specialists', intent:'teams',
@@ -111,12 +111,12 @@ export function applyEnterpriseRelease(site){
  for(const route of ['/services/workflows','/services/implementation-sprint','/industries/banking-ai-teams']){if(r[route])r[route].body=r[route].body.replace(/<a\b([^>]*?)data-booking([^>]*?)>([\s\S]*?)<\/a>/g,(m,left,right,label)=>label.includes('discussion')?a('/contact','Share a requirement','button primary'):m);}
  const companion = (heading, links) => `<section class="project-companion"><div class="wrap"><strong>${heading}</strong><div class="project-actions">${links.map(([url,label])=>`<a class="project-link" href="${url}">${label}</a>`).join('')}</div></div></section>`;
  const related = [
-  ['/industries/financial-services','Implement a banking service workflow',[[banking,'Banking workflow scope'],['/global-capability-centres/','Global capability centres']]],
-  ['/industries/banking-ai-teams','Commission a defined banking project',[[banking,'Banking workflow implementation']]],
+  ['/industries/financial-services','Plan a governed AI platform',[[banking,'Platform scope and acceptance'],['/global-capability-centres/','Global capability centres']]],
+  ['/industries/banking-ai-teams','Commission a defined banking project',[[banking,'Banking AI platform implementation']]],
   ['/industries/it-software','Evaluate Codex in your repository',[[engineering,'Enterprise Codex rollout'],['/services/embedded-ai-teams/#work-samples','AI product and analyst roles']]],
   ['/industries/logistics-supply-chain','ChangingBox storage marketplace',[[example,'See the operating platform']]],
   ['/services','Implementation projects',[[sprint,'Paid implementation sprint'],[banking,'Banking operations'],[engineering,'Codex rollout']]],
-  ['/openai','Enterprise implementation with Dockio',[[engineering,'Codex rollout'],[banking,'Banking service workflows'],[partners,'Implementation partnerships']]]
+  ['/openai','Enterprise implementation with Dockio',[[engineering,'Codex rollout'],[banking,'Banking AI platforms'],[partners,'Implementation partnerships']]]
  ];
  for(const [route,heading,links] of related){
   r[route].body = r[route].body.replace('</section>', '</section>'+companion(heading,links));

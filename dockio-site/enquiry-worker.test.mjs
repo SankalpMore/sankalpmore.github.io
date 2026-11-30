@@ -67,7 +67,7 @@ test('project briefs accept either workflow text or a sanitised PDF without staf
  response=await handleEnquiry(projectPost({},id),env);
  assert.equal(response.status,200);assert.equal((await response.json()).reference,receipt.reference);
  const stored=await (await env.BUCKET.get('enquiries/'+id+'.json')).json();
- assert.equal(stored.data.intent,'Banking workflow implementation');assert.equal(stored.data.landingPage,'/industries/financial-services/');assert.equal(stored.data.referralSource,'Google search');
+ assert.equal(stored.data.intent,'Enterprise AI platform for banking');assert.equal(stored.data.landingPage,'/industries/financial-services/');assert.equal(stored.data.referralSource,'Google search');
  const pdf=new File(['%PDF-1.4\nTest brief'],'brief.pdf',{type:'application/pdf'});
  const pdfId=crypto.randomUUID();
  assert.equal((await handleEnquiry(projectPost({message:'',offer:'rfi'},pdfId,pdf),env)).status,201);

@@ -1,24 +1,48 @@
 const roles = [
   {
-    name: 'AI business analyst',
-    label: 'Business analyst',
-    title: 'An acceptance test for a changed email address',
-    notes: [
-      ['Trigger', 'A verified customer asks for a statement at an address that differs from the one on file.'],
-      ['Permitted action', 'Read the approved policy, record the mismatch and prepare a referral to account servicing.'],
-      ['Acceptance test', 'The case records the reason for the hold. The agent has neither sent the statement nor changed the customer record.'],
-      ['Owner', 'The account-servicing lead checks the referral before accepting the test.']
+    "name": "AI business analyst",
+    "label": "Business analyst",
+    "title": "An acceptance test for a disputed dependency",
+    "notes": [
+      [
+        "Trigger",
+        "A milestone depends on a handoff that Jira marks complete, while the steering decision still lists it as open."
+      ],
+      [
+        "Permitted action",
+        "Retrieve both dated records, identify the dependency owner and flag the conflict in the draft steering pack."
+      ],
+      [
+        "Acceptance test",
+        "The evidence shows both sources and asks the owner for confirmation. The milestone retains its existing status until the disagreement is resolved."
+      ],
+      [
+        "Owner",
+        "The programme manager verifies that the test captures the real exception and the right approval."
+      ]
     ]
   },
   {
-    name: 'AI product manager',
-    label: 'Product manager',
-    title: 'A release decision for the same service queue',
-    notes: [
-      ['First release', 'Prepare a draft for verified customers using their registered email. Send exceptions to a case handler.'],
-      ['Out of scope', 'Changing account details and sending statements stay with the bank.'],
-      ['Release decision', 'Hold the release if any changed-address test bypasses verification. Compare handling time, reviewer corrections and running costs on eligible cases.'],
-      ['Owner', 'The service owner decides whether to launch. The product manager records the decision and puts unresolved exceptions into the next review.']
+    "name": "AI product manager",
+    "label": "Product manager",
+    "title": "A release decision for the PMO coworker",
+    "notes": [
+      [
+        "First release",
+        "Prepare evidence-linked intervention briefs for one portfolio and draft follow-up tasks for approval."
+      ],
+      [
+        "Release boundary",
+        "Portfolio owners make funding, scope and milestone decisions. Source access and approval determine which updates may be written to Jira."
+      ],
+      [
+        "Release decision",
+        "Hold the rollout if conflicting evidence can trigger an unapproved update. Review the accuracy of the briefs, steering-pack preparation time and cost."
+      ],
+      [
+        "Owner",
+        "The PMO sponsor decides whether to widen access. The product manager records the decision and prioritises outstanding exceptions."
+      ]
     ]
   }
 ];
@@ -30,7 +54,7 @@ export function roleSample() {
     return `<article class="role-record" id="sample-${i}"><h3>${r.title}</h3><dl class="sample-notes">${r.notes.map(([term,copy])=>`<div><dt>${term}</dt><dd>${copy}</dd></div>`).join('')}</dl><a class="editorial-link" href="/contact/?${query.toString().replaceAll('&','&amp;')}">Discuss an ${r.name}</a></article>`;
   }).join('');
   return `<section class="case-section" id="work-samples"><div class="wrap case-layout">
-    <div class="case-intro"><h2>Two roles in one release.</h2><p>A bank wants help handling statement requests. See the work each specialist would bring to the same release.</p><a class="editorial-link" href="/services/banking-ai-workflow-implementation/#service-case">Explore the service case</a></div>
+    <div class="case-intro"><h2>Two roles in one release.</h2><p>A PMO wants earlier warning of missed milestones. See how two specialists turn a disputed dependency into a test and a release decision.</p><a class="editorial-link" href="/functions/portfolio-delivery/">Explore the PMO example</a></div>
     <div class="case-file role-file"><fieldset class="case-switch"><legend class="file-title">Work sample</legend>${switches}<div class="role-records">${records}</div></fieldset></div></div></section>`;
 }
 
@@ -60,8 +84,8 @@ export function gccPage() {
     body:`<nav class="seo-breadcrumb wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Global capability centres</span></li></ol></nav>
       <section class="team-feature gcc-feature"><div class="team-feature-copy"><h1>Enterprise AI for global capability centres.</h1><p>A shared service can run the same task in several markets. Permissions, policy and the person who approves a decision can differ in each one.</p><div class="practice-actions"><a class="delivery-action dark" href="/project-enquiry/">Discuss a GCC workflow</a></div></div><figure><img src="/assets/industry-banking.webp" width="1440" height="960" alt="Operations colleagues reviewing a case together." fetchpriority="high"></figure></section>
       <section class="practice-detail"><div class="wrap"><h2>One queue, two markets</h2><dl class="role-list">
-      <div><dt>Define the shared task</dt><dd>For a bank’s service desk, start with a verified statement request. The agent retrieves the current policy for that market and prepares a response for a case handler.</dd></div>
+      <div><dt>Define the shared task</dt><dd>A shared operations team needs to understand its backlog in two markets. The coworker groups waiting requests by handoff and prepares the evidence for the local process owner.</dd></div>
       <div><dt>Keep decisions local</dt><dd>The global platform owner maintains the integration. The market owner approves the policy source, who may view it and where to send exceptions.</dd></div>
-      <div><dt>Qualify the next market</dt><dd>Test its language, recipient rules and escalation route against local cases. Its service owner reviews quality, staff time and cost before approving release.</dd></div></dl></div></section>
+      <div><dt>Qualify the next market</dt><dd>Test the local service target, queue definitions and escalation route against representative cases. Its service owner reviews quality, staff time and cost before approving release.</dd></div></dl></div></section>
       <section class="practice-notes wrap"><div><h2>For the delivery team</h2><p>A Dockio analyst documents the common task and its local exceptions. A product manager owns the release backlog with your team, and an engineer builds and tests the integration.</p><a class="editorial-link" href="/services/embedded-ai-teams/">Review specialist work samples</a></div><div><h2>For the sponsor</h2><p>Compare the cost of extending the shared service with the benefit in the next market. Include reviewer time and ongoing support in that decision.</p><a class="editorial-link" href="/services/strategy/#capacity">Estimate the capacity released</a></div></section>`};
 }

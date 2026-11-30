@@ -63,7 +63,9 @@ body { --delivery-ink: #102b20; --delivery-forest: #123729; --delivery-rule: #cb
 .case-choice:checked + label { background: #264a37; color: white; border-color: #264a37; }
 .case-choice:focus-visible + label { outline: 3px solid #ad6236; outline-offset: 3px; }
 .case-reply { display: none; }
-#address-0:checked ~ .case-replies #reply-0, #address-1:checked ~ .case-replies #reply-1 { display: block; }
+#coworker-PMO:checked ~ .case-replies #example-PMO,
+#coworker-COO:checked ~ .case-replies #example-COO,
+#coworker-CIO:checked ~ .case-replies #example-CIO { display: block; }
 .case-reply dl { margin: 1rem 0; }
 .case-reply dt:not(:first-child) { margin-top: .85rem; }
 .case-reply dd { margin: .15rem 0 0; color: #2d392d; font-size: .99rem; line-height: 1.45; }
