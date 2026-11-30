@@ -1,5 +1,5 @@
 import { industries } from './gsi-redesign.mjs';
-import { bankingCaseSection, serviceCase } from './service-case.mjs';
+import { bankingCaseSection } from './service-case.mjs';
 import { addBusinessFunctions, breadcrumbs, button, departmentCards, figure, textLink } from './business-functions.mjs';
 
 const sectorExamples = {
@@ -20,10 +20,10 @@ function industryGallery() {
 function home() {
   return {
     title:'Enterprise AI strategy, implementation and specialist teams',
-    description:'Dockio builds enterprise AI workflows for banks, global capability centres and software teams. We connect systems, test approvals and measure results after launch.',
-    body:`<section class="consult-cover"><div class="consult-cover-inner"><div class="consult-cover-copy"><h1>Enterprise AI,<br>from strategy<br>to production.</h1><p>At Dockio, we build AI into the systems your teams already use. That can mean helping a bank handle a statement request or helping engineers review a code change. We test the workflow with the people who will run it.</p><div class="consult-actions">${button('/project-enquiry/','Discuss your project')}${textLink('/services/embedded-ai-teams/','Find an AI specialist')}</div></div><figure class="cover-image"><img src="/assets/port-operations.webp" width="1774" height="887" alt="Two operations specialists review a work order overlooking a container terminal." fetchpriority="high"></figure></div></section>
+    description:'Dockio helps organisations build shared enterprise AI platforms. Teams can reuse skills for document review, data validation and reporting, with access controls and human approval.',
+    body:`<section class="consult-cover"><div class="consult-cover-inner"><div class="consult-cover-copy"><h1>Enterprise AI for everyday work.</h1><p>We turn document reviews, data checks and reporting into workflows employees can run on a shared AI platform. Teams reuse the same skills and tools with their own access rules and approvals.</p><div class="consult-actions">${button('/project-enquiry/','Discuss your project')}${textLink('/services/embedded-ai-teams/','Find an AI specialist')}</div></div><figure class="cover-image"><img src="/assets/port-operations.webp" width="1774" height="887" alt="Two operations specialists review a work order overlooking a container terminal." fetchpriority="high"></figure></div></section>
       ${industryGallery()}
-      <section class="consult-tasks"><div class="wrap consult-section consult-split"><header><h2>Where can AI earn its place?</h2><p>Start with a decision the business already owns. We map the work behind it, establish a baseline and test whether an agent improves the outcome after review time and running costs.</p>${textLink('/services/strategy/#capacity','Estimate the value of a workflow')}</header><div>${departmentCards()}${textLink('/functions/','Explore all business functions')}</div></div></section>
+      <section class="consult-tasks"><div class="wrap consult-section consult-split"><header><h2>Which work can teams reuse?</h2><p>Finance and lending teams both check figures against source documents. The same validation skill can support a monthly report or a credit review. Each team chooses its sources and who signs off.</p><div class="consult-inline">${textLink('/our-work/#platform-delivery','Follow a finance reporting workflow')}${textLink('/services/strategy/#capacity','Estimate the value of a workflow')}</div></header><div>${departmentCards()}${textLink('/functions/','Explore all business functions')}</div></div></section>
       ${bankingCaseSection()}
       <section class="consult-team-feature"><div class="consult-feature-inner">${figure('people-ai-work','Two colleagues working through a delivery requirement')}<div class="consult-feature-copy"><h2>Meet the people who will do the work.</h2><p>See how a Dockio business analyst tests an exception and how a product manager decides what is ready to ship. Discuss the work with the specialist before agreeing an assignment.</p>${button('/services/embedded-ai-teams/#work-samples','Review specialist work samples')}${textLink('/contact/?service=teams','Share a team requirement')}</div></div></section>
       <section class="consult-section wrap consult-split"><header><h2>From the first brief to rollout.</h2>${textLink('/our-work/','See what we deliver')}</header><dl class="consult-rows"><div><dt>${textLink('/services/implementation-sprint/','Commission a first sprint')}</dt><dd>Agree the scope, fee and acceptance tests for one workflow. Review the working integration and its running costs before funding a wider rollout.</dd></div><div><dt>${textLink('/services/agent-controls/','Review production controls')}</dt><dd>Set permissions, human approvals and recovery steps with the people who own your systems.</dd></div><div><dt>${textLink('/delivery-example/','See how Dockio operates ChangingBox')}</dt><dd>Follow the booking, payment and support responsibilities behind our own storage marketplace.</dd></div></dl></section>
@@ -74,26 +74,47 @@ function workPage() {
   ];
 
   return {
-    title: 'Our enterprise AI work and delivery examples',
-    description: 'Try a banking workflow and see what Dockio delivers in an AI assessment, implementation or Codex rollout. Explore our specialists’ work and the products we build.',
+    title: 'Enterprise AI platforms and reusable workflows',
+    description: 'See how Dockio designs reusable AI skills, connects enterprise tools and tests multi-step workflows. Explore how adoption, capacity and realised financial value are measured.',
     breadcrumbs: trail,
     body: `${html}
       <section class="case-section work-cover"><div class="wrap case-layout">
-        <div class="consult-title"><h1>What we do at Dockio.</h1>
-          <p>We help banks, global capability centres and software teams put AI to work. We connect agents to the records they need, build in human approval and measure what changes in time, quality and cost.</p>
-          <div class="consult-actions">${button('/project-enquiry/','Discuss a workflow')}${textLink('#engagements','Explore our services')}</div>
+        <div class="consult-title"><h1>How we build enterprise AI platforms.</h1>
+          <p>We work with process owners to turn recurring work into reusable AI skills. We connect those skills to approved enterprise tools and combine them into multi-step workflows. An employee can research a question, check the underlying data and prepare a report for review in one place.</p>
+          <div class="consult-actions">${button('/project-enquiry/','Discuss a platform project')}${textLink('#platform-delivery','Follow a reporting workflow')}</div>
         </div>
-        <section class="work-example" aria-labelledby="work-example-title"><h2 id="work-example-title">Banking workflow example</h2>
-          <p>Choose where the customer wants their statement sent. See when the agent can draft a reply and when a person needs to intervene.</p>
-          ${serviceCase()}
-          ${textLink('/services/banking-ai-workflow-implementation/','Explore the full banking workflow')}
-        </section>
+        <aside class="platform-brief" aria-labelledby="work-example-title"><h2 id="work-example-title">A global banking platform</h2>
+          <p>The platform is designed to support approximately <strong>15,000 employees</strong>.</p>
+          <dl class="consult-rows">
+            <div><dt>Teams in scope</dt><dd>Finance, Risk &amp; Compliance, Operations, Technology and Lending, alongside the COO, CIO and PMO functions.</dd></div>
+            <div><dt>Delivery responsibilities</dt><dd>Business and technology teams agree the requirements with process owners. The work covers capability design, functional testing, coordination across departments and support for employees during rollout.</dd></div>
+          </dl>
+        </aside>
       </div></section>
+      <section class="wrap consult-section consult-split" id="platform-delivery"><header>
+        <p class="consult-kicker">Illustrative workflow</p><h2>From a workbook to a monthly finance report.</h2>
+        <p>An analyst needs to explain why a figure in the monthly pack differs from the source ledger. The platform brings the figures, the supporting evidence and the reviewer into one workflow.</p>
+      </header><dl class="consult-rows">
+        <div><dt>Reusable skills</dt><dd>One skill compares the figures and flags differences. Another drafts commentary from verified figures. A lending team can reuse the comparison skill with its own documents and review rules.</dd></div>
+        <div><dt>Enterprise-connected tools</dt><dd>Approved tools retrieve the workbook and ledger entries the analyst has permission to see. The platform runs calculations on a copy in an isolated sandbox.</dd></div>
+        <div><dt>Multi-step workflow</dt><dd>The workflow runs the checks and sends unexplained differences to the analyst. The controller reviews the draft before release. An audit trail records the sources, tool actions and approval.</dd></div>
+      </dl></section>
+      <section class="consult-notes" id="measuring-value"><div class="wrap consult-section consult-split"><header>
+        <h2>How we measure whether a rollout is working.</h2>
+        <p>We agree a baseline with the process owner before the pilot. After rollout, we use completed work to see what changed and whether another team would benefit.</p>
+        ${textLink('/services/adoption/','Explore adoption and rollout')}
+      </header><dl class="consult-rows">
+        <div><dt>Employee adoption</dt><dd>How many eligible employees complete the workflow and come back to use it again?</dd></div>
+        <div><dt>Operational capacity released</dt><dd>How much staff time does each completed task free up once review, corrections and rework are included?</dd></div>
+        <div><dt>Business outcomes</dt><dd>Do reports reach decision-makers sooner? Do fewer errors reach the final pack? Does the process produce consistent results across teams?</dd></div>
+        <div><dt>Realised financial value</dt><dd>Which changes in spending, revenue or losses can Finance verify after accounting for the cost of running the workflow?</dd></div>
+      </dl></div></section>
       <section class="wrap consult-section" id="engagements"><h2>What you can commission</h2>
         <div class="consult-three work-engagements">${engagements.map(({title,copy,href,link}) => `
           <article><h3>${title}</h3><p>${copy}</p>${textLink(href,link)}</article>`).join('')}
         </div>
       </section>
+      ${bankingCaseSection()}
       <section class="consult-team-feature work-products"><div class="consult-feature-inner">
         ${figure('industry-logistics','Warehouse staff checking space for a storage booking')}
         <div class="consult-feature-copy"><h2>Our own products</h2><dl class="consult-rows">
