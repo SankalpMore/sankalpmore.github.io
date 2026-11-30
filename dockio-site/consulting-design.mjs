@@ -1,5 +1,5 @@
 import { industries } from './gsi-redesign.mjs';
-import { bankingCaseSection } from './service-case.mjs';
+import { bankingCaseSection, serviceCase } from './service-case.mjs';
 import { addBusinessFunctions, breadcrumbs, button, departmentCards, figure, textLink } from './business-functions.mjs';
 
 const sectorExamples = {
@@ -20,13 +20,13 @@ function industryGallery() {
 function home() {
   return {
     title:'Enterprise AI strategy, implementation and specialist teams',
-    description:'Dockio helps enterprises choose where AI can create value, build agents into everyday operations and equip their own teams to run and improve the work.',
-    body:`<section class="consult-cover"><div class="consult-cover-inner"><div class="consult-cover-copy"><h1>Enterprise AI,<br>from strategy<br>to production.</h1><p>We turn business processes into tasks AI agents can run. Our analysts, product managers and engineers work alongside your team to build, measure and improve them.</p><div class="consult-actions">${button('/project-enquiry/','Discuss your project')}${textLink('/services/embedded-ai-teams/','Find an AI specialist')}</div></div><figure class="cover-image"><img src="/assets/port-operations.webp" width="1774" height="887" alt="Two operations specialists review a work order overlooking a container terminal." fetchpriority="high"></figure></div></section>
+    description:'Dockio builds enterprise AI workflows for banks, global capability centres and software teams. We connect systems, test approvals and measure results after launch.',
+    body:`<section class="consult-cover"><div class="consult-cover-inner"><div class="consult-cover-copy"><h1>Enterprise AI,<br>from strategy<br>to production.</h1><p>At Dockio, we build AI into the systems your teams already use. That can mean helping a bank handle a statement request or helping engineers review a code change. We test the workflow with the people who will run it.</p><div class="consult-actions">${button('/project-enquiry/','Discuss your project')}${textLink('/services/embedded-ai-teams/','Find an AI specialist')}</div></div><figure class="cover-image"><img src="/assets/port-operations.webp" width="1774" height="887" alt="Two operations specialists review a work order overlooking a container terminal." fetchpriority="high"></figure></div></section>
       ${industryGallery()}
       <section class="consult-tasks"><div class="wrap consult-section consult-split"><header><h2>Where can AI earn its place?</h2><p>Start with a decision the business already owns. We map the work behind it, establish a baseline and test whether an agent improves the outcome after review time and running costs.</p>${textLink('/services/strategy/#capacity','Estimate the value of a workflow')}</header><div>${departmentCards()}${textLink('/functions/','Explore all business functions')}</div></div></section>
       ${bankingCaseSection()}
       <section class="consult-team-feature"><div class="consult-feature-inner">${figure('people-ai-work','Two colleagues working through a delivery requirement')}<div class="consult-feature-copy"><h2>Meet the people who will do the work.</h2><p>See how a Dockio business analyst tests an exception and how a product manager decides what is ready to ship. Discuss the work with the specialist before agreeing an assignment.</p>${button('/services/embedded-ai-teams/#work-samples','Review specialist work samples')}${textLink('/contact/?service=teams','Share a team requirement')}</div></div></section>
-      <section class="consult-section wrap consult-split"><header><h2>From the first brief to rollout.</h2>${textLink('/approach/','Our delivery approach')}</header><dl class="consult-rows"><div><dt>${textLink('/services/implementation-sprint/','Commission a first sprint')}</dt><dd>Agree the scope, fee and acceptance tests for one workflow. Review the working integration and its running costs before funding a wider rollout.</dd></div><div><dt>${textLink('/services/agent-controls/','Review production controls')}</dt><dd>Set permissions, human approvals and recovery steps with the people who own your systems.</dd></div><div><dt>${textLink('/delivery-example/','See how Dockio operates ChangingBox')}</dt><dd>Follow the booking, payment and support responsibilities behind our own storage marketplace.</dd></div></dl></section>
+      <section class="consult-section wrap consult-split"><header><h2>From the first brief to rollout.</h2>${textLink('/our-work/','See what we deliver')}</header><dl class="consult-rows"><div><dt>${textLink('/services/implementation-sprint/','Commission a first sprint')}</dt><dd>Agree the scope, fee and acceptance tests for one workflow. Review the working integration and its running costs before funding a wider rollout.</dd></div><div><dt>${textLink('/services/agent-controls/','Review production controls')}</dt><dd>Set permissions, human approvals and recovery steps with the people who own your systems.</dd></div><div><dt>${textLink('/delivery-example/','See how Dockio operates ChangingBox')}</dt><dd>Follow the booking, payment and support responsibilities behind our own storage marketplace.</dd></div></dl></section>
       <section class="consult-end"><div class="wrap"><h2>What would you like to change?</h2>${button('/project-enquiry/','Discuss your project')}</div></section>`
   };
 }
@@ -50,10 +50,59 @@ function controlsPage() {
 function workPage() {
   const route='/our-work';
   const {trail,html}=breadcrumbs([{name:'Our work',route}]);
-  return {title:'Dockio product operations and delivery work samples',description:'Explore the ChangingBox marketplace operated by Dockio, inspect AI delivery work samples and try a banking service workflow with a human approval boundary.',breadcrumbs:trail,
-    body:`${html}<section class="consult-title wrap"><h1>Our work.</h1><p>Visit a product Dockio operates, inspect the work our specialists prepare and try a service decision from the case handler’s side.</p></section>
-      <section class="consult-team-feature work-product"><div class="consult-feature-inner">${figure('industry-logistics','A warehouse team checking storage availability',true)}<div class="consult-feature-copy"><p class="consult-kicker">Dockio-operated product</p><h2>ChangingBox</h2><p>Finding storage is only the first step. Dockio runs the marketplace that connects a space requirement to availability, reservation and support.</p>${button('/delivery-example/','Explore the storage marketplace')}</div></div></section>
-      <section class="wrap consult-section consult-split"><header><h2>Delivery work samples</h2></header><dl class="consult-rows"><div><dt>${textLink('/services/embedded-ai-teams/#work-samples','Business analyst and product manager')}</dt><dd>Inspect an acceptance test and a release decision for the same service queue.</dd></div><div><dt>${textLink('/services/banking-ai-workflow-implementation/#service-case','Statement servicing workflow')}</dt><dd>Change the requested delivery address to see which agent tasks and approval steps follow.</dd></div><div><dt>${textLink('/services/enterprise-codex-rollout/#scorecard','Engineering evaluation scorecard')}</dt><dd>See what a maintainer checks before extending a Codex rollout to another repository.</dd></div></dl></section>`};
+  const engagements = [
+    {
+      title: 'AI opportunity assessment',
+      copy: 'We map one process with its owner and estimate the staff time an agent could free up after review and rework. You get a baseline, a cost estimate and a recommendation on whether to fund a pilot.',
+      href: '/services/strategy/#capacity', link: 'Estimate the value of a workflow'
+    },
+    {
+      title: 'AI workflow implementation',
+      copy: 'We connect an agent to approved records and tools, then test routine requests and exceptions with your team. Your maintainer gets the working integration, acceptance tests and a guide to running it.',
+      href: '/services/banking-ai-workflow-implementation/#acceptance', link: 'Inspect a banking acceptance checklist'
+    },
+    {
+      title: 'Codex rollout for engineering teams',
+      copy: 'We start with pull request reviews in one repository. Maintainers decide what to merge. We compare review time, rework and cost so the engineering lead can decide whether to expand.',
+      href: '/services/enterprise-codex-rollout/#scorecard', link: 'See the sample rollout scorecard'
+    },
+    {
+      title: 'Embedded AI specialists',
+      copy: 'Our analysts, product managers and engineers work alongside your team. A business analyst can turn a policy exception into a test. A product manager uses the results to recommend which cases are ready for release.',
+      href: '/services/embedded-ai-teams/#work-samples', link: 'Compare two specialist work samples'
+    }
+  ];
+
+  return {
+    title: 'Our enterprise AI work and delivery examples',
+    description: 'Try a banking workflow and see what Dockio delivers in an AI assessment, implementation or Codex rollout. Explore our specialists’ work and the products we build.',
+    breadcrumbs: trail,
+    body: `${html}
+      <section class="case-section work-cover"><div class="wrap case-layout">
+        <div class="consult-title"><h1>What we do at Dockio.</h1>
+          <p>We help banks, global capability centres and software teams put AI to work. We connect agents to the records they need, build in human approval and measure what changes in time, quality and cost.</p>
+          <div class="consult-actions">${button('/project-enquiry/','Discuss a workflow')}${textLink('#engagements','Explore our services')}</div>
+        </div>
+        <section class="work-example" aria-labelledby="work-example-title"><h2 id="work-example-title">Banking workflow example</h2>
+          <p>Choose where the customer wants their statement sent. See when the agent can draft a reply and when a person needs to intervene.</p>
+          ${serviceCase()}
+          ${textLink('/services/banking-ai-workflow-implementation/','Explore the full banking workflow')}
+        </section>
+      </div></section>
+      <section class="wrap consult-section" id="engagements"><h2>What you can commission</h2>
+        <div class="consult-three work-engagements">${engagements.map(({title,copy,href,link}) => `
+          <article><h3>${title}</h3><p>${copy}</p>${textLink(href,link)}</article>`).join('')}
+        </div>
+      </section>
+      <section class="consult-team-feature work-products"><div class="consult-feature-inner">
+        ${figure('industry-logistics','Warehouse staff checking space for a storage booking')}
+        <div class="consult-feature-copy"><h2>Our own products</h2><dl class="consult-rows">
+          <div><dt>${textLink('/delivery-example/','ChangingBox')}</dt><dd>We operate this storage marketplace. Buyers check the terms for a space, make a reservation and get help with their booking.</dd></div>
+          <div><dt>${textLink('/budgetops/','BudgetOps')}</dt><dd>We’re developing BudgetOps to help sponsors decide which AI investment to fund next, using adoption data and financial benefits that Finance can verify.</dd></div>
+        </dl></div>
+      </div></section>
+      <section class="consult-end"><div class="wrap"><h2>Which workflow is costing your team time?</h2>${button('/project-enquiry/','Discuss your project')}</div></section>`
+  };
 }
 
 const serviceCovers = {
