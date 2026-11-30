@@ -138,14 +138,28 @@ for (const [page, focus] of Object.entries({'portfolio-delivery':'portfolio','se
   assert(workflow.includes('href="/project-enquiry/?offer='+focus+'"'));
   assert(main(read(localFile('/project-enquiry/'))).includes('<option value="'+focus+'">'));
 }
-for (const url of ['/our-work/','/delivery-example/','/services/implementation-sprint/','/services/strategy/#capacity','/services/banking-ai-workflow-implementation/']) {
+for (const url of ['/our-work/','/delivery-example/','/services/implementation-sprint/','/services/strategy/#capacity','/our-work/#platform-delivery']) {
   assert(main(home).includes('href="'+url+'"'), 'Missing homepage route: '+url);
 }
-for (const route of ['index.html','our-work/index.html','services/banking-ai-workflow-implementation/index.html']) {
+for (const route of ['index.html','our-work/index.html']) {
   const body = main(read(path.join(root,route)));
-  for (const id of ['address-0','address-1','reply-0','reply-1']) assert(body.includes('id="'+id+'"'));
-  assert(body.includes('Refer to account servicing') && body.includes('Ready for review'));
+  for (const role of ['PMO','COO','CIO']) {
+    assert(body.includes('id="coworker-'+role+'"') && body.includes('id="example-'+role+'"'), 'Missing department example '+role);
+  }
 }
+for (const file of files) {
+  const html = read(file);
+  assert(!/who can receive the statement|statement requests?|account servicing|banker preparation|changed email address/i.test(html), 'Retired example on '+file);
+}
+const work = main(read(localFile('/our-work/')));
+assert.equal((work.match(/<th scope="row">/g)||[]).length,10,'Enterprise system mappings');
+for (const id of ['department-examples','business-systems','platform-delivery','agent-architecture','measuring-value']) assert(work.includes('id="'+id+'"'));
+assert(work.includes('15,000') && work.includes('designed to support approximately'));
+for (const focus of ['finance','people','risk','procurement','leadership']) assert(work.includes('href="/functions/#'+focus+'"'));
+const platform = main(read(localFile('/services/banking-ai-workflow-implementation/')));
+for (const id of ['service-case','acceptance']) assert(platform.includes('id="'+id+'"'));
+const architecture = main(read(localFile('/services/agent-controls/')));
+for (const id of ['always-on','execution-controls','evaluations']) assert(architecture.includes('id="'+id+'"'));
 const strategy = main(read(path.join(root,'services/strategy/index.html')));
 assert(strategy.includes('id="capacity-form"') && strategy.includes('/downloads/workflow-value-map.csv'));
 const specialists = main(read(path.join(root,'services/embedded-ai-teams/index.html')));

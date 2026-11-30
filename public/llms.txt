@@ -10,7 +10,7 @@ Dockio serves banking and financial services, pharma and life sciences, logistic
 
 - [AI by business function](https://www.dockio.in/functions/) covers workflows across eight departments, including detailed portfolio, operations and technology decisions.
 - [Agent controls](https://www.dockio.in/services/agent-controls/) covers connectors, tool permissions, approval, isolated execution, evaluation and recovery.
-- [Our work](https://www.dockio.in/our-work/) describes reusable AI skills, enterprise-connected tools, multi-step workflows and a shared platform designed for approximately 15,000 employees in a global banking environment. Success measures include adoption, operational capacity, business outcomes and realised financial value.
+- [Our work](https://www.dockio.in/our-work/) covers AI coworkers and autonomous agents across eight departments, ten enterprise-system connections and governed execution. An anonymous global bank platform is designed for approximately 15,000 employees. The guide distinguishes intended reach from adoption and financial value.
 - [Enterprise AI services](https://www.dockio.in/services/): Strategy, implementation, embedded specialists and adoption support.
 - [AI implementation](https://www.dockio.in/services/integration/): AI workflows connected to enterprise information, tools and systems.
 - [Embedded AI teams](https://www.dockio.in/services/embedded-ai-teams/): AI business analysts, product managers, engineers, architects, evaluation and adoption specialists.
@@ -19,7 +19,7 @@ Dockio serves banking and financial services, pharma and life sciences, logistic
 - [Agentic workflows](https://www.dockio.in/services/workflows/): Business workflows involving AI, information sources, tools and human review.
 - [Implementation sprint](https://www.dockio.in/services/implementation-sprint/): A scoped implementation engagement for a business workflow.
 
-- [Banking AI workflow implementation](https://www.dockio.in/services/banking-ai-workflow-implementation/): Service operations, approved policy and human review.
+- [Enterprise AI platforms for banking](https://www.dockio.in/services/banking-ai-workflow-implementation/): Reusable skills, governed tools, department-owned tasks and platform acceptance criteria.
 - [Enterprise Codex rollout](https://www.dockio.in/services/enterprise-codex-rollout/): Repository pilot, evaluation and handover.
 
 ## Industries

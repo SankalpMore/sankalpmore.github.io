@@ -116,10 +116,10 @@ def build():
     label(pdf, "TWO POSSIBLE SCOPES", MARGIN, top, INNER)
     column = (INNER - 26) / 2
     start = top + 21
-    first = scope(pdf, MARGIN, start, column, "Banking service operations",
-        "Connect a service queue to an approved policy collection. Staff review drafts "
-        "and their source passages. Unanswered cases go to a designated reviewer. "
-        "Compare handling time, answer quality and escalations with the baseline.")
+    first = scope(pdf, MARGIN, start, column, "PMO portfolio intelligence",
+        "Connect delivery milestones, dependencies and steering decisions. Prepare a "
+        "prioritised intervention brief. The programme director approves changes. "
+        "Measure preparation time, risk visibility and action closure.")
     second = scope(pdf, MARGIN + column + 26, start, column, "Codex for engineering teams",
         "Evaluate Codex on one repository and one pull-request workflow. Maintainers "
         "retain merge approval. Compare review time and rework on similar changes, "
@@ -168,7 +168,7 @@ def build():
     paragraph(pdf, "Procurement contact", MARGIN, end, INNER, size=12.5,
               leading=16, font="DockioBold", color=DARK)
     end = paragraph(
-        pdf, "Sankalp Shirish More, Director | Dockio Technosolutions Private Limited, Mumbai, India",
+        pdf, "Dockio Technosolutions Private Limited, Mumbai, India",
         MARGIN, end + 20, INNER, size=9.3, leading=13, color=MUTED,
     )
     baseline = end + 20
@@ -176,7 +176,7 @@ def build():
         raise ValueError("The contact details no longer fit on one page.")
     x = action(pdf, "Submit a project brief", "https://www.dockio.in/project-enquiry/", MARGIN, baseline)
     x = action(pdf, "View the sprint", "https://www.dockio.in/services/implementation-sprint/", x + 25, baseline)
-    action(pdf, "sankalp@dockio.in", "mailto:sankalp@dockio.in", x + 25, baseline)
+    action(pdf, "Email Dockio", "mailto:sankalp@dockio.in", x + 25, baseline)
     pdf.showPage()
     pdf.save()
 

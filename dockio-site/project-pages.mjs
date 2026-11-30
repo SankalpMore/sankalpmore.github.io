@@ -1,5 +1,5 @@
 import {industries} from './gsi-redesign.mjs';
-import {bankingCaseSection} from './service-case.mjs';
+import {coworkerExamples} from './service-case.mjs';
 
 const sprint = '/services/implementation-sprint/';
 const banking = '/services/banking-ai-workflow-implementation/';
@@ -24,10 +24,11 @@ function page(url, label, title, description, body, service = false) {
 }
 
 const bankingChecks = [
-  ['Policy evidence','For each ordinary case, the reviewer checks the cited passage, policy version and effective date against the approved answer.'],
-  ['Access boundaries','Test the same question with two approved roles. A reviewer records whether either role could see a restricted passage.'],
-  ['Exceptions','Include a missing policy, conflicting instructions and an out-of-scope request. Each should reach the agreed review queue with its reason.'],
-  ['Service performance','For comparable case types, record time to an approved response, the share of drafts accepted without correction, and the share escalated.']
+  ["Evidence and task quality","Check retrieved records, their currency and the completed task against examples the process owner has approved."],
+  ["Role and tool permissions","Test two roles against the same task. Verify the permitted records, tool operations and writes for each identity."],
+  ["Isolated execution","Record which files, network destinations and compute limits the sandbox permits. Check that an interrupted run stops and recovers safely."],
+  ["Human approval and logging","Trace a consequential action from proposed change through approval and execution. Confirm the audit record identifies the accountable owner and outcome."],
+  ["Adoption and business value","Compare repeat use, staff effort, quality and operating cost against a baseline. Finance verifies any realised financial benefit."]
 ];
 const codexMeasures = [
   ['Time to first review','Compare the median working hours from a pull request being ready to its first substantive human review. Separate waiting time from editing time.'],
@@ -39,13 +40,13 @@ function diagram(label, stages) {
   return `<figure class="project-flow"><figcaption>${label}</figcaption><ol>${stages.map(([system,work]) => `<li><strong>${system}</strong><span>${work}</span></li>`).join('')}</ol></figure>`;
 }
 function offerCards() {
-  return `<div class="project-cards"><article>${photo('banking','Colleagues reviewing a document at a bank')}<div><p class="project-kicker">Banking operations</p><h3>Policy answers for the service desk</h3><p>Connect a service queue to approved policy. Give the case handler a draft with the relevant passage and route exceptions to a reviewer.</p>${link(banking,'Explore banking workflow implementation')}</div></article><article>${photo('technology','Software engineers working together at their desks')}<div><p class="project-kicker">Software engineering</p><h3>Codex in pull request review</h3><p>Run Codex with one repository team. Measure review time, rework and cost while maintainers keep control of every merge.</p>${link(engineering,'Explore the Codex rollout')}</div></article></div>`;
+  return `<div class="project-cards"><article>${photo('banking','Colleagues reviewing a programme plan')}<div><p class="project-kicker">Programme delivery</p><h3>A steering brief for the PMO</h3><p>Bring milestone, dependency and decision records together. Show the programme director which intervention needs an owner before the quarter closes.</p>${link('/functions/portfolio-delivery/','Explore the PMO example')}</div></article><article>${photo('technology','Software engineers working together at their desks')}<div><p class="project-kicker">Software engineering</p><h3>Codex in pull request review</h3><p>Run Codex with one repository team. Measure review time, rework and cost while maintainers keep control of every merge.</p>${link(engineering,'Explore the Codex rollout')}</div></article></div>`;
 }
 const sectorWork = [
   ['logistics','Logistics','Shipment exceptions'],
   ['pharma','Pharma','Quality reviews'],
   ['technology','IT','Code review'],
-  ['banking','Banking','Service cases'],
+  ['banking','Banking','Shared AI platforms'],
   ['retail','Retail','Product enquiries']
 ];
 
@@ -70,7 +71,7 @@ export function projectHome() {
         <div class="hero-actions"><a class="delivery-action light" href="/project-enquiry/">Discuss a project</a><a class="delivery-action outline" href="/services/embedded-ai-teams/">Build your AI team</a></div></div></div>
       </section>
       ${industryLinks()}
-      ${bankingCaseSection()}
+      ${coworkerExamples()}
       <section class="home-people"><div class="wrap">
         <h2>Who joins your team?</h2>
         <div class="people-layout"><div class="people-intro"><p>Bring in one specialist or give Dockio a workstream to lead. Review a relevant work sample with the person we propose, then agree their first deliverable and who they’ll build it with.</p>
@@ -93,10 +94,10 @@ export function implementationPages() {
   const pages = {};
   pages['/services/workflows'] = page('/services/workflows/','Agent workflows','Business processes and AI agent implementation','Turn a business process into a set of agent tasks, with named owners, approved actions and tests for the exceptions.',
     hero('Agent workflows','Which parts of a process can an agent run?','Start with one case your team handles today. We follow it through the queue, identify where an agent can act and agree who takes over when the case needs judgement.',
-      actions(link(project,'Discuss a workflow',true),link(banking+'#service-case','Explore a service case'))) +
+      actions(link(project,'Discuss a workflow',true),link('/our-work/#department-examples','Explore department examples'))) +
     section('What goes into an agent task',rows([
       ['Trigger and source','Define which event starts the task, whose permissions apply and which records the agent may read. A missing or conflicting source goes to an owner.'],
-      ['Action and authority','Specify what the agent may prepare, record or change. In a banking service queue it can attach a policy-linked draft. The case handler decides what reaches the customer.'],
+      ['Action and authority','Specify what the agent may prepare, record or change. In a PMO workflow it can prepare a Jira action with the source decision attached. The programme owner approves changes to scope, dates or funding.'],
       ['Exception and test','Use a case that should stop. Check that the agent records the reason, leaves the restricted action untouched and routes the case to the right person.'],
       ['Owner and improvement','Your process owner reviews recurring exceptions with our analyst. Together they test a process change and add any newly accepted behaviour to the release tests.']
     ])) + band('Before extending the workflow','Review handling time, correction rates and running costs with the team operating the first release. Check permissions and exception ownership again in each new business unit.',
@@ -111,16 +112,17 @@ export function implementationPages() {
     ])) + section('Choose a starting workflow',offerCards()) +
     band('Commercial terms and support','Your proposal names the workflow, integrations, acceptance tests and fee for the agreed sprint. It shows model and hosting costs separately. If scope changes, you review the cost before we proceed. Production rollout and support have their own terms.',actions(link(project+'?offer=sprint','Discuss scope and timing',true))),true);
 
-  pages[routeKey(banking)] = page(banking,'Banking workflow implementation','Banking AI workflow implementation in India','Connect a banking service queue to approved policy with source-linked drafts, access controls, human review and an agreed acceptance test for a bank or GCC.',
-    hero('Banking and financial services','AI workflow implementation for banking operations','Give service teams an answer they can check against the bank’s policy. Dockio connects one service queue to an approved policy collection inside your bank or global capability centre.',
-      actions(link(project+'?offer=banking','Scope a banking workflow',true),link('#service-case','Try the service case'))) +
-    bankingCaseSection(true) +
-    section('From service case to approved response',
-      diagram('Service desk workflow', [['Service queue','An authorised handler opens a case.'],['Policy repository','Retrieve current passages within the handler’s access.'],['Approved AI service','Draft an answer with policy references, or return an exception.'],['Case handler','Verify the passage and record the response or escalate it.']]) +
-      '<p class="project-note">Dockio configures the connections, retrieval and review routing. The bank provisions identities, owns the policy collection and retains authority over the response sent to the customer.</p>') +
-    section('What the operations owner signs off',table('Sample banking acceptance checklist',['Check','Evidence to record'],bankingChecks) +
+  pages[routeKey(banking)] = page(banking,'Banking AI platforms','Governed enterprise AI platforms for banking teams','Explore a shared banking AI platform built around reusable skills, governed tools, department-owned tasks, controlled execution and measurable adoption.',
+    hero('Banking and financial services','A shared AI platform for banking teams.','Design one catalogue of approved capabilities for employees across departments. Process owners decide which records, actions and approval rules apply to their work.',
+      actions(link(project+'?offer=banking','Discuss a platform project',true),link('/our-work/#platform-delivery','See the global bank operating model'))) +
+    section('How the platform works',rows([
+      ['Skills','Reusable instructions help employees analyse a document, validate data or prepare an agreed output.'],
+      ['Tools','Enterprise systems expose authorised information and actions through governed integrations.'],
+      ['Tasks','Authorised process owners and expert users combine skills and tools into multi-step workflows. Departments use their own data and approval rules.']
+    ]),'service-case') +
+    section('What the platform owner signs off',table('Platform acceptance checklist',['Check','Evidence to record'],bankingChecks) +
       actions(link('/downloads/banking-acceptance-checklist.csv','Download the checklist (CSV)')),'acceptance') +
-    band('Release decision','Compare the trial queue with the agreed baseline. Review exceptions and access tests with the bank’s operations and platform owners before widening access.',actions(link(project+'?offer=banking','Discuss your service queue',true),link(sprint,'Sprint scope and terms'))),true);
+    band('From one department to the next','Business and technology owners agree requirements, validate capability and controls, and support adoption. Review employee use, operational impact and running costs before widening access.',actions(link('/services/agent-controls/','Review agent controls',true),link(sprint,'Sprint scope and terms'))),true);
 
   pages[routeKey(engineering)] = page(engineering,'Enterprise Codex rollout','Enterprise Codex rollout services for engineering teams','Plan an enterprise Codex rollout using one repository and pull request workflow. Evaluate reviewer time, code quality, rework and cost before expanding.',
     hero('Engineering and technology','Codex rollout for engineering teams','Find out where Codex helps your maintainers review changes. Start with one repository, one pull request workflow and the people responsible for the code.',
@@ -146,7 +148,7 @@ export function implementationPages() {
     hero('Implementation partnerships','Bring Dockio into an enterprise AI project','Dockio works with platform and delivery partners on defined implementations. An introduction can start with the workflow, the systems involved and the person responsible for accepting the work.',
       actions(link(project+'?offer=partner','Discuss a joint project',true),link(statement,'Project capability statement (PDF)'))) +
     section('Work we can take on',rows([
-      ['Banking operations',`A service team needs to answer cases from approved policy, with a named reviewer for exceptions. ${link(banking,'Banking implementation scope')}`],
+      ['Enterprise AI platforms',`A platform team needs reusable skills, enterprise tools and department-owned tasks with tested access, approvals and audit trails. ${link(banking,'Explore platform acceptance criteria')}`],
       ['Software engineering',`An engineering leader needs to assess Codex across a repository before extending access. ${link(engineering,'Codex rollout scope')}`],
       ['Delivery responsibilities','Agree who contracts for the work, provisions access, owns the integration, accepts the outcome and supports the release. Dockio provides the agreed build, evaluation evidence and handover.']
     ])) + band('Start with the scope','Send a short description or a sanitised project brief. Include a sponsor’s contact details only with their permission.',actions(link(project+'?offer=partner','Share the project',true),link('/procurement/','Supplier information'))));
