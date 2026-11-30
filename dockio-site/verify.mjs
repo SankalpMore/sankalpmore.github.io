@@ -138,10 +138,10 @@ for (const [page, focus] of Object.entries({'portfolio-delivery':'portfolio','se
   assert(workflow.includes('href="/project-enquiry/?offer='+focus+'"'));
   assert(main(read(localFile('/project-enquiry/'))).includes('<option value="'+focus+'">'));
 }
-for (const url of ['/delivery-example/','/services/implementation-sprint/','/services/strategy/#capacity','/services/banking-ai-workflow-implementation/']) {
+for (const url of ['/our-work/','/delivery-example/','/services/implementation-sprint/','/services/strategy/#capacity','/services/banking-ai-workflow-implementation/']) {
   assert(main(home).includes('href="'+url+'"'), 'Missing homepage route: '+url);
 }
-for (const route of ['index.html','services/banking-ai-workflow-implementation/index.html']) {
+for (const route of ['index.html','our-work/index.html','services/banking-ai-workflow-implementation/index.html']) {
   const body = main(read(path.join(root,route)));
   for (const id of ['address-0','address-1','reply-0','reply-1']) assert(body.includes('id="'+id+'"'));
   assert(body.includes('Refer to account servicing') && body.includes('Ready for review'));
